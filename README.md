@@ -76,6 +76,17 @@ p4-risc8-uart-asic/
 └── reference/            reports from the verified runs above
 ```
 
+Added for waveforms and OpenROAD (details in `docs/WAVEFORM_AND_OPENROAD.md`):
+
+| Path | What it is |
+|---|---|
+| `scripts/run_waves.sh` | makes `waves/rtl.vcd` and `waves/rtl_jitter.vcd`, optionally opens GTKWave |
+| `scripts/plot_waves.py`, `scripts/vcd.py` | draw 5 annotated waveform pictures into `waves/png/` |
+| `waves/*.gtkw`, `waves/build_gtkw.tcl` | GTKWave signal setups and the script that builds them |
+| `openroad/flow.tcl`, `run_flow.sh` | floorplan, PDN, placement, CTS, routing as plain OpenROAD Tcl |
+| `openroad/reports.tcl`, `images.tcl` | timing/area reports and pictures from any `.odb` |
+| `openroad/run/` | results of the last run (reports and pictures; `.odb` files are git-ignored) |
+
 ## The design in one page
 
 **Chip pins:** `clk` (200 MHz), `rst_n` (active-low reset), `uart_rx`, `uart_tx`, `halted`.
@@ -269,3 +280,22 @@ The pre-layout slack is +1.03 ns. If `librelane config.json` still reports a
 setup violation, first check `*-openroad-stapostpnr/` for the failing path.
 As a fallback, set `"CLOCK_PERIOD": 6` in `config.json` and `-period 6.0`
 in the SDC (166 MHz) and record the change in the report.
+
+## 4. Waveforms and stand-alone OpenROAD
+
+```bash
+bash scripts/run_waves.sh view      # in a normal WSL terminal: sudo apt install gtkwave
+python3 scripts/plot_waves.py       # annotated PNGs in waves/png/
+bash openroad/run_flow.sh           # about 25 minutes; results in openroad/run/
+```
+
+Last run of the stand-alone flow: 0 routing DRC violations, setup slack +0.85 ns,
+hold +0.11 ns, clock skew 0.04 ns (typical corner, parasitics estimated from
+placement, so these are not signoff numbers). See `docs/WAVEFORM_AND_OPENROAD.md`.
+
+## 👨‍💻 Author
+- **Name:** Lam Duy Loc
+- **Student ID:** SE190907
+- **Specialization:** Semiconductor & Integrated Circuit Design — FPT University
+- GitHub: https://github.com/LocLam134
+- Email: loc.slh11357@gmail.com
